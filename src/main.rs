@@ -78,6 +78,9 @@ fn run(mut terminal: DefaultTerminal) -> Result<()> {
                         state.frame.index = state.items.len() as u32 - 1;
                     }
                 }
+                KeyCode::Char('=') => {
+                    state.seek_index();
+                }
                 KeyCode::Enter => {
                     if state.item().typ == ItemType::Directory {
                         let name = state.item().name.clone();

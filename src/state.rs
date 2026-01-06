@@ -58,7 +58,21 @@ impl State {
             error: None,
         };
         s.load()?;
+        s.seek_index();
         Ok(s)
+    }
+
+    pub fn seek_index(&mut self) {
+        let mut has_watched_items = false;
+        for (index, item) in self.items.iter().enumerate() {
+            if item.typ == ItemType::Watched {
+                has_watched_items = true;
+                self.frame.index = index as u32;
+            } else if has_watched_items {
+                self.frame.index = index as u32;
+                break;
+            }
+        }
     }
 
     fn load(&mut self) -> io::Result<()> {
@@ -157,6 +171,7 @@ impl State {
             self.pop();
         } else {
             self.error = None;
+            self.seek_index();
         }
     }
 
