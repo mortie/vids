@@ -1,0 +1,10 @@
+[package]
+name = "vids"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+crossterm = "0.29.0"
+ratatui = { version = "0.30.0", default-features = false, features = ["std", "crossterm"] }
+xattr = "1.6.1"
