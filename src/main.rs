@@ -82,12 +82,15 @@ fn run(mut terminal: DefaultTerminal) -> Result<()> {
                     state.seek_index();
                 }
                 KeyCode::Enter => {
-                    if state.item().typ == ItemType::Directory {
+                    let typ = state.item().typ;
+                    if typ == ItemType::Directory {
                         let name = state.item().name.clone();
                         state.push(name);
-                    } else if state.item().typ == ItemType::File {
+                    } else if typ == ItemType::File {
                         open_file(&state.path());
                         state.set_watched();
+                    } else if typ == ItemType::Watched {
+                        open_file(&state.path());
                     }
                 }
                 KeyCode::Char('q') => break Ok(()),

@@ -1,6 +1,6 @@
 use std::{cmp::Ordering, fs, io, path::PathBuf};
 
-#[derive(PartialEq)]
+#[derive(PartialEq, Copy, Clone)]
 pub enum ItemType {
     File,
     Watched,
