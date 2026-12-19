@@ -81,6 +81,9 @@ fn run(mut terminal: DefaultTerminal) -> Result<()> {
                 KeyCode::Char('=') => {
                     state.seek_index();
                 }
+                KeyCode::Char('r') => {
+                    let _ = state.load();
+                }
                 KeyCode::Enter => {
                     let typ = state.item().typ;
                     if typ == ItemType::Directory {

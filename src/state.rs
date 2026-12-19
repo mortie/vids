@@ -75,7 +75,7 @@ impl State {
         }
     }
 
-    fn load(&mut self) -> io::Result<()> {
+    pub fn load(&mut self) -> io::Result<()> {
         self.path_str = self.path.to_string_lossy().to_string();
         if !self.path_str.ends_with("/") {
             self.path_str += "/";
